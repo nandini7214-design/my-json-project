@@ -1,0 +1,32 @@
+<html>
+<head>
+<title>Read JSON file and display data</title>
+</head>
+<body>
+<h3>Display Data from JSON</h3>
+<button onclick="loadData()">Load JSON Data</button>
+<ul id="output"></ul>
+<script>
+function loadData()
+{
+	//Fetch the JSON file
+	fetch('data.json')
+	.then(response=>response.json()) //parse json data from file
+	.then(data=>
+	{
+		//get the <ul> element to display the data
+		var output=document.getElementById('output');
+		//loop through the json array and create <li> elements
+		data.forEach(person=>
+		{
+			var listItem = document.CreateElement('li');
+			listItem.textContent='Name:' +person.name +', 			Age:' + person.age+ ', City:' + person.city;
+			output.appendChile(listItem);
+		});
+	})
+	.catch(error=>console.error('Error loading JSON:',error));
+}
+</script>
+</body>
+</html>
+		
